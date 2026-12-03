@@ -91,7 +91,7 @@ for o_ in alberta_data.OPERATORS.values():
     for (a_, b_, days_, price_, src_) in o_["trips"]:
         assert a_ != b_ and src_.startswith("http") and (price_ is None or 30 <= price_ <= 140), (a_, b_, price_)
 assert not any(t[3] is not None for k_, o_ in alberta_data.OPERATORS.items() if k_ != "Red Arrow" for t in o_["trips"])
-assert {"Jackson", "Batavia", "Seaman", "Arlington Heights"} <= set(ohio) and not ({"Piketon", "Peebles"} & set(ohio))   # Orange Line (Sept 14, 2026 file) is loaded
+assert {"Jackson", "Batavia", "Seaman", "Arlington Heights"} <= set(ohio) and not ({"Piketon", "Peebles", "Loudonville"} & set(ohio))   # Orange Line (Sept 14, 2026 file) is loaded; Loudonville stop removed 11/30/26
 oc = c.get("/trips", params={"origin": "Cincinnati", "destination": "Athens"}).json()
 assert len(oc) == 2 and {x["operator"] for x in oc} == {"GoBus Orange Line (Ohio)"}, oc
 gt = c.get("/trips", params={"origin": "Painesville", "destination": "Ashtabula"}).json()
