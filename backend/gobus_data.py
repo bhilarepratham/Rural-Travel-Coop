@@ -2,7 +2,7 @@
 
 Sources: the GoBus Red Line brochure (May 2026) and the schedule PDFs on ridegobus.com for the Green,
 Purple, Gray, Lime, Pink, Blue, Yellow and Orange lines (see gobus_lines.json for each file and its date).
-Checked against the GoBus Travel Alerts page on 2026-11-18: the Orange, Blue and Gray timetables changed on
+Checked against the GoBus Travel Alerts page on 2026-11-18 and again on 2026-12-02: the Orange, Blue and Gray timetables changed on
 September 14, 2026 and are loaded from the new PDFs (Orange lost Peebles and Piketon and Jackson became a regular
 stop; Blue lost Marietta and Athens Community Center on schedules 12 and 13; Gray gained Cleveland Cedar-University
 and has later Painesville and Ashtabula times). The Pink Line changed on July 27, 2026 and is already loaded from
@@ -24,7 +24,12 @@ charge are added on top of the base fare (GoBus's ticket page says $2.00 and a M
 amount is not settled). Rechecked on 2026-11-24: the ticket page, FAQ, news stories and a county brochure still give no
 distance rule for the $30 fare, only "based on the distance" and a $40 one way maximum. A March 2026 news story gives $40 for Yellow
 Springs to Toledo, which is on one line and does not fit any other published fare; it is treated as unconfirmed.
-Changing lines is not modeled.
+Changing lines is not modeled. Rechecked on 2026-12-02: the ticket page still gives no distance rule and lists a $2.00 online service fee,
+a $2.50 phone fee and, further down, a $2.50 "service charge per purchase", so the page disagrees with itself. A May 2026 county brochure for
+the Toledo to Cincinnati line says "All fares are between $5-$25" on that line and "Max fare is $40" when transferring, which fits $25 as
+the top one-line fare; the $30 base fare may come from trips that change lines (an inference, not stated by GoBus).
+Alerts page, 2026-12-02: Loudonville stop removed from Pink schedules 60 and 61 (alert dated 11/30/26, winter access; a new stop is
+likely in spring 2027), so those stops are not loaded. The Toledo TARTA stop is temporarily at 501 Cherry St (alert dated 11/20/26); it is still in Toledo.
 Orange schedules 58 and 59 print Athens Baker Center at 5:30 PM, earlier than Athens Community Center (5:40 and
 5:45 PM). The PDF was read on screen on 2026-11-24 and the printed times are as loaded, so this is in GoBus's file; the loader
 keeps the first Athens stop, Community Center. We do not know GoBus's exact mile count for a pair of stops, so the miles are straight line
@@ -35,7 +40,7 @@ import math
 from pathlib import Path
 
 BOOKING_URL = "https://booking.ridegobus.com"
-CHECKED = "2026-11-18"
+CHECKED = "2026-12-02"
 RED_SEASON = ("2026-05-01", "2027-04-30")   # printed on the Red Line brochure; other lines print none
 DAYS = "Daily"
 ROAD_FACTOR = 1.12
