@@ -129,6 +129,14 @@ ok(sorted(o.split("<")[0] for o in card_ops(at) if o.startswith(("Air Canada", "
 ok(any("Flying instead?" in m.value for m in search("Alberta", "Edmonton", "Red Deer").markdown), "Alberta pair with no flight offers plain links to Air Canada and WestJet")
 ok(any("Flying instead?" in m.value and "between Ohio cities" in m.value for m in search("Ohio", "Toledo", "Cincinnati").markdown), "Ohio results say there are no flights between Ohio cities")
 ok(not any("Flying instead?" in m.value for m in search("Alaska", "Anchorage", "Seward").markdown), "no airline note for Alaska")
+cal = [e for e in at.expander if e.label.startswith("Getting around Calgary")]
+ok(len(cal) == 1, "Edmonton to Calgary shows one Getting around Calgary note")
+cal_text = " ".join(m.value for m in cal[0].markdown) if cal else ""
+ok("Red Arrow" in cal_text and "Anderson Station (Red Line)" in cal_text and "606 5 Ave SW" in cal_text, "the note lists Red Arrow and FlixBus stops with their CTrain stations")
+ok("(not confirmed)" in cal_text and "Cold Shot" in cal_text, "unconfirmed stops are marked as not confirmed")
+ok(any("Calgary Transit sets its own times" in c.value for c in cal[0].caption), "the note credits Calgary Transit and says it sets its own times")
+ok(not [e for e in search("Alberta", "Edmonton", "Red Deer").expander if e.label.startswith("Getting around Calgary")], "no Calgary note when Calgary is not in the pair")
+ok(not [e for e in search("Alaska", "Anchorage", "Seward").expander if e.label.startswith("Getting around Calgary")], "no Calgary note outside Alberta")
 for how in ("Earliest departure", "Shortest trip", "Cheapest"):
     at.segmented_control(key="sort_by").set_value(how).run()
     ok(not at.exception and len(card_ops(at)) == 7, f"Alberta sort by {how} does not crash and keeps 7 cards")
