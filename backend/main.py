@@ -3,12 +3,14 @@
 Run locally:  uvicorn main:app --reload      (from the backend folder)
 API docs:     http://localhost:8000/docs
 
+Week 15 Day 4: /calgary/stops serves the hand-checked Calgary intercity stops (calgary_stops.json).
 Done on Day 1:  /health, /cities, /trips
 Day 5: /members saves sign ups (free Tier 1 or paid Tier 2) and /members/count summarizes them.
 Day 4: /clicks logs referral clicks in SQLite and /clicks/report summarizes them.
 Day 2: trips now live in a database instead of a Python list.
 Week 9 Day 2: set DATABASE_URL to use hosted Postgres (Neon); without it a local SQLite file is used.
 """
+import json
 import os
 import sqlite3
 from pathlib import Path
@@ -361,6 +363,20 @@ def cities(region: Optional[str] = None) -> list[str]:
     if region:
         cs = [c for c in cs if REGION_OF.get(c, "Other") == region]
     return cs
+
+
+CALGARY_STOPS = json.loads(Path(__file__).with_name("calgary_stops.json").read_text(encoding="utf-8"))
+
+
+@app.get("/calgary/stops")
+def calgary_stops(operator: Optional[str] = None) -> dict:
+    """Calgary intercity bus stops with address, source and the nearest CTrain station or bus link.
+    Stops with confirmed false rest on a conflict or a third-party page, so the app marks them as not confirmed.
+    Optional operator filter (for example Red Arrow)."""
+    stops = CALGARY_STOPS["stops"]
+    if operator:
+        stops = [s for s in stops if s["operator"].lower() == operator.lower()]
+    return {"checked": CALGARY_STOPS["checked"], "stops": stops}
 
 
 _WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
