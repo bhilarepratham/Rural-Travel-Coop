@@ -23,6 +23,14 @@ assert [r["name"] for r in regs] == ["Alaska", "Alberta", "Ohio"], regs
 assert "Anchorage" in regs[0]["cities"] and "Toledo" in regs[2]["cities"] and "Anchorage" not in regs[2]["cities"]
 assert regs[1]["cities"] == alberta_data.ALBERTA_CITIES and "Edmonton" in regs[1]["cities"]
 assert "Anchorage" in c.get("/cities", params={"region": "Alaska"}).json()
+cs = c.get("/calgary/stops").json()
+assert cs["checked"] == "2026-12-03" and len(cs["stops"]) == 18 and sum(x["confirmed"] for x in cs["stops"]) == 7, cs["checked"]
+assert {x["operator"] for x in cs["stops"]} == {"Red Arrow", "FlixBus", "Rider Express", "Cold Shot"}
+assert all(x["confirmed"] or x["confidence"] in ("medium", "low") for x in cs["stops"])
+ra = c.get("/calgary/stops", params={"operator": "red arrow"}).json()["stops"]
+assert len(ra) == 5 and {x["operator"] for x in ra} == {"Red Arrow"}
+assert c.get("/calgary/stops", params={"operator": "Nobody"}).json()["stops"] == []
+assert all(x["stop"] and x["operator"] for x in cs["stops"]) and all((x["address"] == "" ) or x["address"] for x in cs["stops"])
 assert c.get("/cities", params={"region": "Nowhere"}).json() == []
 cities = c.get("/cities").json()
 assert cities == sorted({x for t in arr_data.ARR_TRIPS for x in t[:2]} | {"Anchorage", "Seward"}
