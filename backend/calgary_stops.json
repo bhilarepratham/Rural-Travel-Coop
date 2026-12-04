@@ -1,0 +1,186 @@
+{
+  "checked": "2026-12-03",
+  "note": "Unconfirmed stops must show an unconfirmed mark in the app.",
+  "stops": [
+    {
+      "operator": "Red Arrow",
+      "stop": "Downtown Ticket Office",
+      "address": "606 5 Ave SW",
+      "confidence": "high",
+      "transit_link": "6 St SW (EB) / 4 St SW (WB) stations, two blocks south on 7 Ave",
+      "source": "https://redarrow.ca/destinations/calgary",
+      "note": "",
+      "confirmed": true
+    },
+    {
+      "operator": "Red Arrow",
+      "stop": "Calgary North Office",
+      "address": "304 35 Ave NE",
+      "confidence": "medium",
+      "transit_link": "Bus Route 5 to Edmonton Trail and 36 Ave, 10-minute walk",
+      "source": "https://www.redarrow.ca/routes/fort-mcmurray-to-calgary/",
+      "note": "Operator pages also give 2600 Country Hills Blvd NE",
+      "confirmed": false
+    },
+    {
+      "operator": "Red Arrow",
+      "stop": "Calgary North (Petro-Canada)",
+      "address": "2600 Country Hills Blvd NE",
+      "confidence": "medium",
+      "transit_link": "",
+      "source": "https://www.redarrow.ca/routes/calgary-to-edmonton",
+      "note": "Conflicts with 304 35 Ave NE",
+      "confirmed": false
+    },
+    {
+      "operator": "Red Arrow",
+      "stop": "YYC Airport (pick-up/drop-off only)",
+      "address": "2000 Airport Rd NE, Arrivals level, Bay 11",
+      "confidence": "high",
+      "transit_link": "Bus Route 300 (name to verify)",
+      "source": "https://www.redarrow.ca/routes/calgary-to-edmonton",
+      "note": "",
+      "confirmed": true
+    },
+    {
+      "operator": "Red Arrow",
+      "stop": "Deerfoot Inn & Casino (pick-up/drop-off only)",
+      "address": "11500 35 St SE",
+      "confidence": "medium",
+      "transit_link": "",
+      "source": "https://www.redarrow.ca/routes/fort-mcmurray-to-calgary/",
+      "note": "Only on the Fort McMurray route page",
+      "confirmed": false
+    },
+    {
+      "operator": "FlixBus",
+      "stop": "Downtown (11 Ave SE)",
+      "address": "123 11 Ave SE",
+      "confidence": "high",
+      "transit_link": "",
+      "source": "https://www.flixbus.co.uk/bus-routes/calgary-ab-canmore-ab",
+      "note": "Nearest CTrain station not confirmed",
+      "confirmed": true
+    },
+    {
+      "operator": "FlixBus",
+      "stop": "Anderson",
+      "address": "Anderson Station Way SW",
+      "confidence": "high",
+      "transit_link": "Anderson Station (Red Line)",
+      "source": "https://flixbus.com/bus/calgary-ab",
+      "note": "",
+      "confirmed": true
+    },
+    {
+      "operator": "FlixBus",
+      "stop": "Brentwood Station",
+      "address": "3339 Research Rd NW",
+      "confidence": "high",
+      "transit_link": "Brentwood Station (Red Line)",
+      "source": "https://www.flixbus.ca/bus-routes/calgary-ab-chamberlain",
+      "note": "",
+      "confirmed": true
+    },
+    {
+      "operator": "FlixBus",
+      "stop": "Crowfoot (Petro-Canada lot)",
+      "address": "100 Crowfoot Way NW",
+      "confidence": "high",
+      "transit_link": "Crowfoot Station (Red Line)",
+      "source": "https://www.flixbus.com.au/bus/calgary-ab",
+      "note": "",
+      "confirmed": true
+    },
+    {
+      "operator": "FlixBus",
+      "stop": "Whitehorn",
+      "address": "3520 37 Ave NE",
+      "confidence": "medium",
+      "transit_link": "Whitehorn Station (Blue Line)",
+      "source": "https://www.flixbus.co.uk/coach/calgary-ab",
+      "note": "Boarding point temporarily moved within terminal",
+      "confirmed": false
+    },
+    {
+      "operator": "FlixBus",
+      "stop": "YYC Airport (Door 14, Bay 31)",
+      "address": "2000 Airport Rd NE",
+      "confidence": "high",
+      "transit_link": "Bus Route 300 (name to verify)",
+      "source": "https://www.flixbus.co.uk/bus-routes/calgary-ab-lake-louise-ab",
+      "note": "",
+      "confirmed": true
+    },
+    {
+      "operator": "FlixBus",
+      "stop": "Southcentre Mall",
+      "address": "100 Anderson Rd SE",
+      "confidence": "medium",
+      "transit_link": "",
+      "source": "https://flixbus.ca/bus/calgary-ab",
+      "note": "Only on one FlixBus language page",
+      "confirmed": false
+    },
+    {
+      "operator": "Rider Express",
+      "stop": "Downtown 9 Ave SE",
+      "address": "",
+      "confidence": "low",
+      "transit_link": "",
+      "source": "https://www.transit.land/operators/o-c-riderexpress",
+      "note": "Address not found",
+      "confirmed": false
+    },
+    {
+      "operator": "Rider Express",
+      "stop": "Marlborough Mall",
+      "address": "3800 Memorial Dr NE",
+      "confidence": "low",
+      "transit_link": "Marlborough Station (Blue Line)",
+      "source": "https://www.shopping-canada.com/shopping-malls-centers/alberta/calgary/marlborough-mall/rider-express",
+      "note": "Address from a shopping directory",
+      "confirmed": false
+    },
+    {
+      "operator": "Rider Express",
+      "stop": "Westbrook Mall",
+      "address": "",
+      "confidence": "low",
+      "transit_link": "Westbrook Station (Blue Line)",
+      "source": "https://www.checkmybus.com/bus-stop/calgary-ab-westbrook-mall/d7bgn",
+      "note": "Address not found",
+      "confirmed": false
+    },
+    {
+      "operator": "Rider Express",
+      "stop": "North",
+      "address": "",
+      "confidence": "low",
+      "transit_link": "",
+      "source": "https://www.transit.land/operators/o-c-riderexpress",
+      "note": "Address not found",
+      "confirmed": false
+    },
+    {
+      "operator": "Rider Express",
+      "stop": "South",
+      "address": "",
+      "confidence": "low",
+      "transit_link": "",
+      "source": "https://www.transit.land/operators/o-c-riderexpress",
+      "note": "Address not found",
+      "confirmed": false
+    },
+    {
+      "operator": "Cold Shot",
+      "stop": "Calgary terminal",
+      "address": "",
+      "confidence": "low",
+      "transit_link": "",
+      "source": "",
+      "note": "Busbud listing only; no operator page found",
+      "confirmed": false
+    }
+  ]
+}
