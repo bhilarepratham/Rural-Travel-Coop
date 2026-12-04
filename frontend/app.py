@@ -124,6 +124,8 @@ html, body, [class*="css"], .stApp { font-family:'Inter', system-ui, 'Segoe UI',
 
 .st-key-filters { background:#fff; border:1px solid var(--line); border-radius:6px; padding:1rem 1rem .5rem; }
 .st-key-filters h4 { font-size:1.25rem; margin:0 0 .4rem; }
+.st-key-calgarynote { background:#fff; border:1px solid var(--line); border-radius:8px; padding:.4rem 1.1rem .6rem; margin-top:.4rem; }
+.st-key-calgarynote li { margin-bottom:.25rem; }
 .st-key-airnote { background:#fff; border:1px solid var(--line); border-radius:8px; padding:1rem 1.1rem .6rem; margin-top:.4rem; }
 
 /* result cards read like a ticket: times and route line, a perforated edge, then the price */
@@ -599,7 +601,36 @@ def results_screen() -> None:
         fastest = min(timed, key=duration_mins) if timed else None
         for t in shown:
             card(t, q["riders"], t is cheapest and len(priced) > 1, t is fastest and len(timed) > 1)
+        calgary_note(q, shown)
         air_note(q.get("region", ""), any(t["mode"] == "Air" for t in shown))
+
+
+def calgary_note(q: dict, shown: list) -> None:
+    """Alberta pairs that include Calgary: where each listed bus carrier stops in Calgary and the nearest CTrain
+    station. Stops that rest on a conflict or a third-party page are marked as not confirmed."""
+    if q.get("region") != "Alberta" or "Calgary" not in (q["from"], q["to"]):
+        return
+    carriers = {t["operator"].replace(" (Alberta)", "") for t in shown if t["mode"] == "Bus"}
+    data = api_get("/calgary/stops")
+    if not data:
+        return
+    stops = [s for s in data["stops"] if s["operator"] in carriers]
+    if not stops:
+        return
+    with st.container(key="calgarynote"):
+        with st.expander("Getting around Calgary: where each bus carrier stops"):
+            st.markdown("Each carrier stops in different places in Calgary. Check the stop on your ticket before you travel.")
+            for op in sorted({s["operator"] for s in stops}):
+                lines = []
+                for s in (x for x in stops if x["operator"] == op):
+                    where = s["address"] or "address not confirmed"
+                    near = f" Nearby: {s['transit_link']}." if s["transit_link"] else ""
+                    flag = "" if s["confirmed"] else " (not confirmed)"
+                    lines.append(f"- {s['stop']}, {where}.{near}{flag}")
+                st.markdown(f"**{op}**\n" + "\n".join(lines))
+            st.link_button("Plan a Calgary Transit trip", "https://www.calgarytransit.com")
+            st.caption(f"Stops checked {data['checked']} on public operator pages. Station names follow Calgary Transit's "
+                       "published maps. Calgary Transit sets its own times and fares.")
 
 
 def air_note(region: str, has_air: bool) -> None:
