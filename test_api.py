@@ -70,6 +70,17 @@ assert ab[0]["days"] == "Daily" and ab[0]["source_url"].startswith("https://www.
 fm = c.get("/trips", params={"origin": "Edmonton", "destination": "Fort McMurray"}).json()
 assert [x["price"] for x in fm if x["operator"] == "Red Arrow (Alberta)"] == [97.0]
 assert c.get("/trips", params={"origin": "Gibbons", "destination": "Radway"}).json()[0]["price"] is None   # under 150 km: no estimate
+# A booking address changed in alberta_data.py reaches rows and operators saved in an earlier database
+OLD_RA = "https://www.redarrow.ca/order/reservation"
+db = main.get_db()
+db.execute("UPDATE trips SET booking_url = ? WHERE operator_id IN (SELECT id FROM operators WHERE name = ?)", (OLD_RA, "Red Arrow (Alberta)"))
+db.execute("UPDATE operators SET booking_url = ? WHERE name = ?", (OLD_RA, "Red Arrow (Alberta)"))
+db.commit()
+main.load_alberta_trips(db); db.commit()
+bad = db.execute("SELECT COUNT(*) AS n FROM trips WHERE booking_url <> ? AND operator_id IN (SELECT id FROM operators WHERE name = ?)", (alberta_data.RA_BOOK, "Red Arrow (Alberta)")).fetchone()["n"]
+op_url = db.execute("SELECT booking_url FROM operators WHERE name = ?", ("Red Arrow (Alberta)",)).fetchone()["booking_url"]
+db.close()
+assert bad == 0 and op_url == alberta_data.RA_BOOK, (bad, op_url)
 rd = c.get("/trips", params={"origin": "Red Deer", "destination": "Fort McMurray"}).json()
 assert rd[0]["days"] == "Mon, Tue, Wed, Thu, Sun" and rd[0]["price"] == 134.0
 assert c.get("/trips", params={"origin": "Fort McMurray", "destination": "Red Deer"}).json()[0]["days"] == "Days not shown on the route page"
