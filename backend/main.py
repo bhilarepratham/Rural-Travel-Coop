@@ -233,9 +233,12 @@ def load_alberta_trips(db: Db) -> None:
     fare, and it is an estimate (see alberta_data.py), so only those rows are flagged fare_estimated."""
     for key, op in alberta_data.OPERATORS.items():
         op_id = get_operator_id(db, op["name"], op["mode"], op["is_partner"], op["booking_url"], op["notes"])
+        # a booking address changed in alberta_data.py must reach a database made earlier
+        db.execute("UPDATE operators SET booking_url = ? WHERE id = ? AND booking_url <> ?",
+                   (op["booking_url"], op_id, op["booking_url"]))
         existing = {}
         for r in db.execute("SELECT id, origin, destination, price, days_running, source_url, last_updated, "
-                            "is_active, fare_estimated FROM trips WHERE operator_id = ?", (op_id,)).fetchall():
+                            "is_active, fare_estimated, booking_url FROM trips WHERE operator_id = ?", (op_id,)).fetchall():
             existing[(r["origin"], r["destination"])] = r
         wanted = set()
         for (origin, dest, days, price, src) in op["trips"]:
@@ -253,7 +256,7 @@ def load_alberta_trips(db: Db) -> None:
                 continue
             same = (float(r["price"]) == float(price_db) and r["days_running"] == days and r["source_url"] == src
                     and str(r["last_updated"]) == alberta_data.CHECKED and bool(r["is_active"])
-                    and bool(r["fare_estimated"]) == estimated)
+                    and bool(r["fare_estimated"]) == estimated and r["booking_url"] == op["booking_url"])
             if not same:
                 db.execute(
                     "UPDATE trips SET depart_time = ?, arrive_time = ?, price = ?, days_running = ?, season_start = ?, "
