@@ -623,10 +623,12 @@ def calgary_note(q: dict, shown: list) -> None:
             for op in sorted({s["operator"] for s in stops}):
                 lines = []
                 for s in (x for x in stops if x["operator"] == op):
-                    where = s["address"] or "address not confirmed"
                     near = f" Nearby: {s['transit_link']}." if s["transit_link"] else ""
-                    flag = "" if s["confirmed"] else " (not confirmed)"
-                    lines.append(f"- {s['stop']}, {where}.{near}{flag}")
+                    if not s["address"]:
+                        where = "address not confirmed"          # says it already, so no second mark
+                    else:
+                        where = s["address"] + ("" if s["confirmed"] else " (not confirmed)")
+                    lines.append(f"- {s['stop']}, {where}.{near}")
                 st.markdown(f"**{op}**\n" + "\n".join(lines))
             st.link_button("Plan a Calgary Transit trip", "https://www.calgarytransit.com")
             st.caption(f"Stops checked {data['checked']} on public operator pages. Station names follow Calgary Transit's "
