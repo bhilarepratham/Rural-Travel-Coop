@@ -12,6 +12,9 @@ Calgary $74.57. A rate of $0.23 per road kilometre, with road km = straight line
 shortest published route); shorter pairs show no fare. Canadian dollars. Cold Shot, Rider Express and Flix rows have
 no usable published fares and show none.
 
+Ebus and The Canada Bus were added on 2026-12-16 from each carrier's own page (stops, cities, booking link) and carry
+that date; they get no fare, because neither page shows a usable fare.
+
 Sources (checked 2026-11-11): Red Arrow route pages on redarrow.ca; 511 Alberta bus service list (revised Mar 18,
 2025); FlixBus news release of Apr 29, 2026; Busbud, Wanderu and CheckMyBus listings for Cold Shot and Rider Express.
 Town coordinates below are approximate and typed by hand; they only feed the fare estimate."""
@@ -38,6 +41,12 @@ SRC_B = RA_ROUTES + "edmonton-to-fort-mcmurray/"
 SRC_C_SOUTH = RA_ROUTES + "red-deer-to-fort-mcmurray-2"        # Red Deer to Fort McMurray: Mon to Thu and Sun
 SRC_C_NORTH = "https://redarrow.ca/routes/fort-mcmurray-to-red-deer"
 SRC_FLIX = "https://www.flixbus.com/flixbus-expands-western-canada-network-with-new-prairie-routes-may-7"
+SRC_EBUS = "https://www.myebus.ca/routes/edmonton-to-calgary"      # Ebus's own page: stops in Edmonton, Red Deer, Calgary
+SRC_CANADA = "https://www.thecanadabus.com/daily-bus/"            # The Canada Bus's own page: pickup locations
+CHECKED_NEW = "2026-12-16"        # Ebus and The Canada Bus were added and read on this date
+# The Canada Bus sells through its own betterez cart (its Book Now link, read 2026-12-16). Ebus uses the same cart as
+# Red Arrow (RA_BOOK). Both kept the ?ref= code when opened on 2026-12-16.
+CANADA_BOOK = "https://thecanadabus.betterez.com/cart/61117df83dadc111b0a7d369/reservation/61117df83dadc111b0a7d36a"
 SRC_COLD = "https://www.busbud.com/en/busmaatschappij/coldshot"
 SRC_RIDER = "https://www.busbud.com/en-ca/bus-company/rider-express"
 SRC_RIDER_CMB = "https://www.checkmybus.com/calgary-ab/lloydminster-ab"
@@ -101,6 +110,8 @@ def _both(pairs, src):
 # ---- Flix: pairs named in the Apr 29, 2026 release and 2024 to 2025 launch news ----
 FLIX_PAIRS = [("Edmonton", "Calgary"), ("Edmonton", "Red Deer"), ("Red Deer", "Calgary"), ("Calgary", "Lethbridge"),
               ("Calgary", "Medicine Hat"), ("Lethbridge", "Medicine Hat")]
+# ---- Ebus and The Canada Bus: each own page lists these three cities on the Edmonton to Calgary corridor ----
+CORRIDOR_PAIRS = [("Edmonton", "Calgary"), ("Edmonton", "Red Deer"), ("Calgary", "Red Deer")]
 # ---- Cold Shot: pairs listed as Cold Shot routes on Busbud ----
 COLD_PAIRS = [("Edmonton", "Calgary"), ("Edmonton", "Red Deer"), ("Calgary", "Red Deer"),
               ("Edmonton", "Fort McMurray"), ("Calgary", "Fort McMurray"), ("Edmonton", "Cold Lake"),
@@ -116,6 +127,14 @@ OPERATORS = {
     "Red Arrow": {
         "name": "Red Arrow (Alberta)", "mode": "Bus", "is_partner": False, "booking_url": RA_BOOK,
         "notes": "Intercity coach company. Listing only: no times. Not a partner.", "trips": red_arrow_trips()},
+    "Ebus": {
+        "name": "Ebus (Alberta)", "mode": "Bus", "is_partner": False, "booking_url": RA_BOOK, "checked": CHECKED_NEW,
+        "notes": "Intercity coach company. Books through the same cart as Red Arrow. Listing only: no times. Not a partner.",
+        "trips": _both(CORRIDOR_PAIRS, SRC_EBUS)},
+    "The Canada Bus": {
+        "name": "The Canada Bus (Alberta)", "mode": "Bus", "is_partner": False, "booking_url": CANADA_BOOK,
+        "checked": CHECKED_NEW, "notes": "Intercity coach company. Listing only: no times. Not a partner.",
+        "trips": _both(CORRIDOR_PAIRS, SRC_CANADA)},
     "Flix": {
         "name": "FlixBus (Alberta)", "mode": "Bus", "is_partner": False, "booking_url": "https://www.flixbus.ca",
         "notes": "Sells tickets for coaches run by local companies. Listing only: no times. Not a partner.",
