@@ -24,11 +24,14 @@ assert "Anchorage" in regs[0]["cities"] and "Toledo" in regs[2]["cities"] and "A
 assert regs[1]["cities"] == alberta_data.ALBERTA_CITIES and "Edmonton" in regs[1]["cities"]
 assert "Anchorage" in c.get("/cities", params={"region": "Alaska"}).json()
 cs = c.get("/calgary/stops").json()
-assert cs["checked"] == "2026-12-03" and len(cs["stops"]) == 18 and sum(x["confirmed"] for x in cs["stops"]) == 7, cs["checked"]
-assert {x["operator"] for x in cs["stops"]} == {"Red Arrow", "FlixBus", "Rider Express", "Cold Shot"}
+assert cs["checked"] == "2026-12-03 to 2026-12-16" and len(cs["stops"]) == 26 and sum(x["confirmed"] for x in cs["stops"]) == 15, cs["checked"]
+assert {x["operator"] for x in cs["stops"]} == {"Red Arrow", "Ebus", "The Canada Bus", "FlixBus", "Rider Express", "Cold Shot"}
 assert all(x["confirmed"] or x["confidence"] in ("medium", "low") for x in cs["stops"])
 ra = c.get("/calgary/stops", params={"operator": "red arrow"}).json()["stops"]
 assert len(ra) == 5 and {x["operator"] for x in ra} == {"Red Arrow"}
+eb = c.get("/calgary/stops", params={"operator": "Ebus"}).json()["stops"]
+cb = c.get("/calgary/stops", params={"operator": "The Canada Bus"}).json()["stops"]
+assert len(eb) == 3 and len(cb) == 5 and all(x["confirmed"] and x["source"].startswith(("https://www.myebus.ca/", "https://www.thecanadabus.com/")) for x in eb + cb)
 assert c.get("/calgary/stops", params={"operator": "Nobody"}).json()["stops"] == []
 assert all(x["stop"] and x["operator"] for x in cs["stops"]) and all((x["address"] == "" ) or x["address"] for x in cs["stops"])
 assert c.get("/cities", params={"region": "Nowhere"}).json() == []
@@ -62,11 +65,18 @@ ab_all = c.get("/trips", params={"origin": "Edmonton", "destination": "Calgary"}
 assert {x["operator"] for x in ab_all if x["mode"] == "Air"} == {"Air Canada", "WestJet", "Air North"}
 assert [x["operator"] for x in c.get("/trips", params={"origin": "Edmonton", "destination": "Calgary", "mode": "Air"}).json()].count("WestJet") == 1
 ab = [x for x in ab_all if x["mode"] == "Bus"]
-assert {x["operator"] for x in ab} == {"Red Arrow (Alberta)", "FlixBus (Alberta)", "Cold Shot (Alberta)", "Rider Express (Alberta)"}, ab
+assert {x["operator"] for x in ab} == {"Red Arrow (Alberta)", "Ebus (Alberta)", "The Canada Bus (Alberta)", "FlixBus (Alberta)", "Cold Shot (Alberta)", "Rider Express (Alberta)"}, ab
 assert all(x["depart"] is None and x["arrive"] is None and x["currency"] == "CAD" and x["mode"] == "Bus" for x in ab)
 assert ab[0]["operator"] == "Red Arrow (Alberta)" and ab[0]["price"] == 72.0 and ab[0]["fare_estimated"] is True   # priced first
 assert all(x["price"] is None and not x["fare_estimated"] for x in ab[1:])                  # no fare shown for the others, listed last
 assert ab[0]["days"] == "Daily" and ab[0]["source_url"].startswith("https://www.redarrow.ca/routes/")
+# Ebus and The Canada Bus: own-page sources, their own booking links and check date, no fare, and a link that takes ?ref= cleanly
+for nm, link in (("Ebus (Alberta)", alberta_data.RA_BOOK), ("The Canada Bus (Alberta)", alberta_data.CANADA_BOOK)):
+    row = [x for x in ab if x["operator"] == nm]
+    assert len(row) == 1 and row[0]["url"] == link and "?" not in row[0]["url"] and row[0]["price"] is None, nm
+    assert row[0]["last_updated"] == alberta_data.CHECKED_NEW and not row[0]["fare_estimated"], nm
+    assert row[0]["source_url"].startswith(("https://www.myebus.ca/", "https://www.thecanadabus.com/")), nm
+assert {x["operator"] for x in c.get("/trips", params={"origin": "Calgary", "destination": "Red Deer"}).json()} >= {"Ebus (Alberta)", "The Canada Bus (Alberta)"}
 fm = c.get("/trips", params={"origin": "Edmonton", "destination": "Fort McMurray"}).json()
 assert [x["price"] for x in fm if x["operator"] == "Red Arrow (Alberta)"] == [97.0]
 assert c.get("/trips", params={"origin": "Gibbons", "destination": "Radway"}).json()[0]["price"] is None   # under 150 km: no estimate
