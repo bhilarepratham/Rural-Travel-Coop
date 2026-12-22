@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-03 to 2026-12-16",
+ "checked": "2026-12-03 to 2026-12-21",
  "note": "Unconfirmed stops must show an unconfirmed mark in the app.",
  "stops": [
   {
@@ -57,9 +57,9 @@
    "stop": "Downtown (11 Ave SE)",
    "address": "123 11 Ave SE",
    "confidence": "high",
-   "transit_link": "",
+   "transit_link": "City Hall/Bow Valley College or Victoria Park/Stampede (Red Line), a few blocks away; closer one not confirmed",
    "source": "https://www.flixbus.co.uk/bus-routes/calgary-ab-canmore-ab",
-   "note": "Nearest CTrain station not confirmed",
+   "note": "Which of the two stations is closer is not confirmed",
    "confirmed": true
   },
   {
@@ -227,7 +227,7 @@
    "stop": "Downtown (11 Ave SE, street pickup)",
    "address": "123 11 Ave SE",
    "confidence": "high",
-   "transit_link": "",
+   "transit_link": "City Hall/Bow Valley College or Victoria Park/Stampede (Red Line), a few blocks away; closer one not confirmed",
    "source": "https://www.thecanadabus.com/daily-bus/",
    "note": "Bus picks up and drops off on the street.",
    "confirmed": true
