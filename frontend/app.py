@@ -407,7 +407,7 @@ POPULAR = {"Alaska": [("Anchorage", "Seward", "To the coast, by train or bus"),
            "Ohio": [("Toledo", "Cincinnati", "Across the state, end to end"),
                     ("Columbus", "Athens", "Southeast to Ohio University"),
                     ("Columbus", "Pittsburgh", "East across the state line")],
-           "Alberta": [("Edmonton", "Calgary", "Four carriers on one corridor"),
+           "Alberta": [("Edmonton", "Calgary", "Six bus carriers on one corridor"),
                        ("Edmonton", "Fort McMurray", "North on Highway 63"),
                        ("Calgary", "Lethbridge", "South to Lethbridge")]}
 DEFAULT_PAIR = {"Alaska": ("Anchorage", "Seward"), "Ohio": ("Toledo", "Cincinnati"), "Alberta": ("Edmonton", "Calgary")}
@@ -871,8 +871,8 @@ price for each pair of stops. Alberta bus listings and all airline listings show
 the days it runs; times and exact fares are on the carrier's own site, and Alberta fares are in Canadian dollars.
 Trips marked demo are made up. Always check the time, price and season on the operator's site before you buy.
 
-**4. No partnership.** Alaska Railroad, GoBus, Red Arrow, FlixBus, Cold Shot, Rider Express, Air Canada, WestJet, Alaska Airlines,
-Grant Aviation, Aleutian Airways and Air North are not partners of this project and have not approved this site.
+**4. No partnership.** Alaska Railroad, GoBus, Red Arrow, Ebus, The Canada Bus, FlixBus, Cold Shot, Rider Express, Air Canada, WestJet,
+Alaska Airlines, Grant Aviation, Aleutian Airways and Air North are not partners of this project and have not approved this site.
 Names are used only to say which service a trip belongs to.
 
 **5. Referral fees.** Where a trip says we may receive a referral fee, that fee does not change your price.
