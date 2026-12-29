@@ -20,7 +20,8 @@ ALASKA (US dollars)
 ALBERTA (Canadian dollars)
   Air Canada and WestJet between Calgary and Edmonton, Fort McMurray and Grande Prairie, and WestJet between Edmonton
   and Fort McMurray and Grande Prairie (Air Canada route page; WestJet summer 2026 schedule changes on AeroRoutes;
-  FlightConnections). Air North between Calgary and Edmonton (flyairnorth.com is its own site).
+  FlightConnections). Air North between Calgary and Edmonton (FlightConnections lists Air Canada, Air North and WestJet nonstop; Kayak shows an Air North
+  Calgary to Edmonton direct flight; rechecked 2026-12-29; flyairnorth.com is its own site and was not opened).
   NOT listed: WestJet's Calgary to Lethbridge and Calgary to Medicine Hat flights, which ended June 24, 2026.
   Not listed: small northern carriers.
 
@@ -76,7 +77,7 @@ OPERATORS = {
     "Air North": {
         "name": "Air North", "mode": "Air", "is_partner": False, "booking_url": "https://www.flyairnorth.com",
         "notes": "Airline based in Whitehorse. Listing only: no times or fares. Not a partner.", "region": "Alberta",
-        "src": "https://aviability.com/en/airport/yeg-edmonton/destinations",
+        "src": "https://www.flightconnections.com/flights-from-yyc-to-yeg",
         "pairs": [("Calgary", "Edmonton")],
     },
 }
