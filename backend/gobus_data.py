@@ -30,6 +30,9 @@ the Toledo to Cincinnati line says "All fares are between $5-$25" on that line a
 the top one-line fare; the $30 base fare may come from trips that change lines (an inference, not stated by GoBus).
 Alerts page, 2026-12-02: Loudonville stop removed from Pink schedules 60 and 61 (alert dated 11/30/26, winter access; a new stop is
 likely in spring 2027), so those stops are not loaded. The Toledo TARTA stop is temporarily at 501 Cherry St (alert dated 11/20/26); it is still in Toledo.
+Rechecked on 2026-12-29: the ticket page still says base fares are $5 to $30 with no distance rule, and the Toledo to Cincinnati brochure still says $5 to $25.
+The older Orange (Route B) schedule dated 1.2.25 prints the same Athens order on schedules 58 and 59 (Baker Center earlier than Community Center),
+so it is long standing in GoBus's files and not a new typo.
 Orange schedules 58 and 59 print Athens Baker Center at 5:30 PM, earlier than Athens Community Center (5:40 and
 5:45 PM). The PDF was read on screen on 2026-11-24 and the printed times are as loaded, so this is in GoBus's file; the loader
 keeps the first Athens stop, Community Center. We do not know GoBus's exact mile count for a pair of stops, so the miles are straight line
